@@ -1,12 +1,32 @@
 # radio_rtl_sdr
 experiments with radio signal modulation and decoding
 
-## radio.py
-is a script to play fm radio in real time using a rtl sdr stick.
+## radio/radio.py
+real time FM / AM / raw player for an RTL-SDR stick with a dark mode PyQt6 GUI.
 
-## radio_advanced.py
-i tried different filters to improve sound quality, most of them are not used and commented out in the python script.
-at the end the best result was achieved with specified gain (not auto), a simple low pass and an offset correction by a moving window.
+- controls on the left, a live ±1 MHz spectrum on the right
+- the amber line marks the selected frequency, the gray band shows the
+  channel bandwidth (a digital channel filter, so it also works away from
+  the panadapter center)
+- click the spectrum to tune; drag the gray band edges to change bandwidth;
+  double-click to re-center the panadapter
+- switch between demodulation modes while playing: FM (frequency
+  discriminator), AM (envelope detector) and Raw (I channel, no demodulation)
+- select the frequency with the spectrum, the frequency field or the round
+  arrow buttons next to the field (0.2 MHz steps, hold to repeat)
+- switch the processing steps on and off: adaptive sound (automatic volume)
+  and low pass filter with cutoff
+- adjust volume, gain, PPM correction and bandwidth
+- frequency, gain, PPM, bandwidth, demodulation mode and audio options change
+  while playing; sample rate and device index are applied on start
+- all settings (frequency, volume, gain, options, window size) are remembered
+  between sessions
+
+run it with:
+```
+python radio/radio.py
+```
+requires `pyrtlsdr`, `numpy`, `scipy`, `sounddevice` and `PyQt6`.
 
 ## gsm.py
 is a script to gecode gsm and print bursts, if they contain a specific sequence.
